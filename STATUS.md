@@ -23,7 +23,7 @@ Real accuracy is not known yet.
 ## Waiting on the coach
 1. Side-by-side check on two phones (20 passes), then paste "Copy result" in the chat. Proposed pass: 95% within 0.05 s.
 2. Slow-motion check, all three ways.
-3. Add the GitHub webhook (optional, makes installs instant).
+3. (Done) GitHub webhook added.
 4. Say yes or no to stage 2.
 
 ## Noted
