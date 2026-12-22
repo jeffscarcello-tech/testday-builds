@@ -9,7 +9,7 @@ const APP_KIND = 'testdaypulse';
 const SITES = [ { name: 'test', dir: 'test', db: 'TEST_DB' } ];   // live is added after the coach's yes
 
 async function getText(path, ref) {
-  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref || BRANCH}/${path}?t=${Date.now()}`, { headers: { 'Cache-Control': 'no-cache' }, cf: { cacheTtl: 0 } });
+  const r = await fetch('https://raw.githubusercontent.com/' + REPO + '/' + (ref || BRANCH) + '/' + path + '?t=' + Date.now(), { headers: { 'Cache-Control': 'no-cache' }, cf: { cacheTtl: 0 } });
   if (r.status === 404) return null;
   if (!r.ok) throw new Error('github_' + r.status);
   return await r.text();
