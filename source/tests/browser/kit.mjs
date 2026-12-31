@@ -1,5 +1,6 @@
 /* A "phone" for the tests: its own browser context, its own (possibly wrong) clock and a fake camera that draws a
    runner whose chest is exactly on the line at a chosen moment. */
+import './no-news.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url); export const { chromium } = require('playwright');
 export const LAUNCH = { args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'] };

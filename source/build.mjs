@@ -1,6 +1,6 @@
 // Builds dist/app.json + dist/build.txt for the updater.  Run: node source/build.mjs
 // (Build script shape copied from CrankPulse build.mjs, read only original.)
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module'; import { whatsNew } from './whatsnew.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url)), out = process.env.TDP_OUT || path.join(here, '..', 'dist');
@@ -9,6 +9,7 @@ const v = JSON.parse(fs.readFileSync(path.join(here, 'version.json'), 'utf8'));
 const build = process.env.TDP_BUILD || v.build, label = process.env.TDP_LABEL || v.label;   // overrides are for tests only
 if (!/^[A-Za-z0-9._-]{3,40}$/.test(build)) throw new Error('bad build name');
 if (/['"]/.test(label)) throw new Error('no quotes in label');
+const news = whatsNew(here, build, 'testdaypulse_lastbuild', !!process.env.TDP_BUILD);   // the lines at Update now (news.json)
 const sub = t => t.replaceAll('__BUILD__', build).replaceAll('__LABEL__', label);
 const read = f => fs.readFileSync(path.join(here, f), 'utf8');
 const MODULES = ['util', 'sync', 'detect', 'timing', 'mov', 'qr', 'cam', 'link', 'app', 'pages'];
@@ -16,7 +17,7 @@ const svg = read('icon.svg').trim();
 const mark = svg.replace('<svg ', '<svg aria-hidden="true" ');
 const js = `const LOGO = ${JSON.stringify(mark)};\n` + MODULES.map(m => read('js/' + m + '.js')).join('\n');
 if (/<\/script/i.test(js)) throw new Error('script end tag inside js');
-const html = sub(read('index.html').replace('__MARK__', () => mark).replace('__JS__', () => js)), sw = sub(read('sw.js'));
+const html = sub(read('index.html').replace('__MARK__', () => mark).replace('__JS__', () => js)).replace('</head>', () => news.head + '</head>'), sw = sub(read('sw.js')) + news.sw;
 if (/__BUILD__|__LABEL__|__JS__/.test(html + sw)) throw new Error('placeholder left');
 const browser = await chromium.launch();
 async function png(size, square) {

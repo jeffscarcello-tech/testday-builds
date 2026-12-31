@@ -1,5 +1,5 @@
 # TestDayPulse status
-Last updated: 2026-12-22
+Last updated: 2026-12-31
 
 ## Stage
 Stage 1 (accuracy test) is built. **Stopped until the coach's phone results and a yes for stage 2.**
@@ -7,11 +7,11 @@ Stage 1 (accuracy test) is built. **Stopped until the coach's phone results and 
 ## Installed
 | Where | Worker | App build | Check |
 |---|---|---|---|
-| Test: testdaypulsetest.shotpulse.app | loader t1 | tdp-20261222a (0.1), seen installed | /api/health |
+| Test: testdaypulsetest.shotpulse.app | loader t1 | tdp-20261231a (0.2: what's new list) | /api/health |
 | Updater | u1, cron every 5 minutes | - | testdaypulse-updater.shotpulse.app |
 | Live | none yet | - | - |
 
-Next build: tdp-20261222b. Next label: 0.2.
+Next build: a new date letter. Next label: 0.3.
 
 ## Done
 Two-phone test page. Passed on this build with made-up data and a drawn runner: 336 logic checks, 40 two-phone,
