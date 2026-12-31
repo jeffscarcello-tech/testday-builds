@@ -61,12 +61,13 @@ function quietCheck() {
   if (!navigator.onLine) return;
   liveBuild().then(b => {
     if (!b || b === APP.build || b === seenBuild) return;
-    seenBuild = b; $('#banner').style.display = 'flex'; $('#bGo').onclick = () => applyUpdate(b);
+    return WhatsNew.get(b).then(ls => { if (seenBuild === b) return; seenBuild = b; WhatsNew.banner($('#banner'), $('#banner span'), ls); $('#banner').style.display = 'flex'; $('#bGo').onclick = () => applyUpdate(b); });
   }, () => {});
 }
 function updates() {
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', quietCheck); }
-  if (store.get('updTo', null) === APP.build) { store.set('updTo', null); toast('Updated to ' + APP.label); }
+  const told = WhatsNew.after();
+  if (store.get('updTo', null) === APP.build) { store.set('updTo', null); if (!told) toast('Updated to ' + APP.label); }
   setTimeout(quietCheck, 2500);
   addEventListener('online', quietCheck);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) quietCheck(); });

@@ -4,6 +4,7 @@ A phone web app for gym classes, volleyball camps and hockey dryland: camera spr
 For camps and tracking progress, not official results. The plan and its stages are in BUILD-BRIEF.md.
 
 ## Recent changes
+- Dec 31 2026, `tdp-20261231a` (0.2): **what's new**. Up to three plain lines above Update now, and once after updating.
 - tdp-20261222a (0.1): stage 1, the two-phone accuracy test page. First site Worker (t1) and updater (u1).
 
 ## Where it runs
@@ -20,6 +21,7 @@ For camps and tracking progress, not official results. The plan and its stages a
 - No sign-in and no /admin page. The updater is the only install path.
 
 ## Build and test
+- **What's new** (Dec 31 2026): every new version needs an entry at the top of `source/news.json`: none to three short, plain lines on what users can now do or what is fixed. Behind-the-scenes changes: leave the list empty (`"t": []`). The build stops when the entry is missing. The lines show above Update now, and once after updating (`source/whatsnew.js`); new people see nothing. No server part: the build adds the lines to the end of `sw.js`, and an older page reads them there. Test: `node source/tests/browser/whatsnew.test.mjs`; the other tests switch the list off.
 `node source/build.mjs` makes `dist/`. Copy `dist/app.json` and `dist/build.txt` to `test/`, change `source/version.json` for each release, push to `main`.
 Tests are described in `source/tests/README.md`.
 Worker code (`source/workers/`) is deployed through the Cloudflare connector, not through GitHub.
