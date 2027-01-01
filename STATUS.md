@@ -7,7 +7,7 @@ Stage 1 (accuracy test) is built. **Stopped until the coach's phone results and 
 ## Installed
 | Where | Worker | App build | Check |
 |---|---|---|---|
-| Test: testdaypulsetest.shotpulse.app | loader t1 | tdp-20261231a (0.2: what's new list) | /api/health |
+| Test: testdaypulsetest.shotpulse.app | loader t1 | tdp-20261231b (0.2.1: what's new shows once) | /api/health |
 | Updater | u1, cron every 5 minutes | - | testdaypulse-updater.shotpulse.app |
 | Live | none yet | - | - |
 

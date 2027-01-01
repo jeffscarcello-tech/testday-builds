@@ -46,7 +46,7 @@ function bindHelp() { $('#upd').onclick = checkNow; $('#rep').onclick = reportSh
 
 /* ---------- updates (the server says which build is newest) ---------- */
 let seenBuild = null;
-const liveBuild = () => fetch('/api/health?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('server'); return r.json(); }).then(j => j.build);
+const liveBuild = () => fetch('/api/health?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('server'); return r.json(); }).then(j => WhatsNew.now(j.build));
 async function applyUpdate(b) {
   store.set('updTo', b);
   try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) await Promise.race([reg.update(), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
